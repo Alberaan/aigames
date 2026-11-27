@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis juegos</title>
+
+<style>
+  /* ---------- Colores (cámbialos aquí si quieres) ---------- */
+  :root {
+    --fondo:  #0e1620;
+    --tarjeta: #1b2a3a;
+    --borde:  #3fd0b0;
+    --acento: #ffcf5a;
+    --texto:  #f4ead2;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: "Press Start 2P", ui-monospace, Menlo, Consolas, monospace;
+    padding: 32px 16px;
+    box-sizing: border-box;
+  }
+
+  h1 {
+    text-align: center;
+    color: var(--acento);
+    font-size: 24px;
+    text-shadow: 3px 3px 0 #000;
+    margin: 0 0 8px;
+  }
+
+  .subtitulo {
+    text-align: center;
+    font-size: 10px;
+    margin: 0 0 32px;
+  }
+
+  /* Cuadrícula: se adapta sola al ancho de la pantalla */
+  .juegos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .juego {
+    display: block;
+    background: var(--tarjeta);
+    border: 3px solid var(--borde);
+    box-shadow: 4px 4px 0 #05090e;
+    color: var(--texto);
+    text-decoration: none;
+    padding: 20px 16px;
+  }
+
+  .juego:hover,
+  .juego:focus {
+    border-color: var(--acento);
+    transform: translateY(-3px);
+    outline: none;
+  }
+
+  .icono   { font-size: 36px; margin-bottom: 12px; }
+  .titulo  { font-size: 13px; color: var(--acento); margin-bottom: 10px; }
+  .detalle { font-size: 9px; line-height: 1.8; }
+</style>
+</head>
+
+<body>
+  <h1>MIS JUEGOS</h1>
+  <p class="subtitulo">Elige uno para jugar</p>
+
+  <div class="juegos">
+
+    <!--
+      PARA AÑADIR UN JUEGO NUEVO:
+      1. Copia uno de los bloques <a> de abajo (de "<a" hasta "</a>").
+      2. Pégalo justo antes de este comentario o de cualquier otro bloque.
+      3. Cambia estas cuatro cosas:
+           href    -> el nombre exacto del archivo (con mayúsculas, espacios y .html)
+           icono   -> un emoji
+           titulo  -> el nombre que quieres que se vea
+           detalle -> una frase corta
+    -->
+
+    <a class="juego" href="Snake Survivors.html">
+      <div class="icono">🐍</div>
+      <div class="titulo">Snake Survivors</div>
+      <div class="detalle">Snake estilo roguelike: elige armas y mejoras mientras sobrevives a los enemigos.</div>
+    </a>
+
+    <a class="juego" href="Sequence Runner.html">
+      <div class="icono">🚀</div>
+      <div class="titulo">Sequence Runner</div>
+      <div class="detalle">Juego de naves: sigue las secuencias de flechas y consigue la mejor puntuación.</div>
+    </a>
+
+    <a class="juego" href="Simulador de peones.html">
+      <div class="icono">♟️</div>
+      <div class="titulo">Simulador de peones</div>
+      <div class="detalle">Simulador en 3D de peones que cooperan, se reproducen o se atacan.</div>
+    </a>
+
+    <a class="juego" href="Mi bonsái.html">
+      <div class="icono">🌳</div>
+      <div class="titulo">Mi bonsái</div>
+      <div class="detalle">Cuida tu bonsái y míralo crecer día a día.</div>
+    </a>
+
+  </div>
+</body>
+</html>
