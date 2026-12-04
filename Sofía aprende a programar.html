@@ -368,7 +368,7 @@ $('#bdel').onclick=()=>{
  const o=boards();delete o[v.slice(2)];putBoards(o);fillSel();bm('Borrado: '+v.slice(2));
 };
 $('#bshare').onclick=()=>{
- const u=BASE+'#'+enc(),i=$('#blink');i.value=u;i.classList.remove('hide');i.select();
+ const u=(/^https?:/.test(location.href)?location.href.split('#')[0]:BASE)+'#'+enc(),i=$('#blink');i.value=u;i.classList.remove('hide');i.select();
  (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>bm('Enlace copiado. Quien lo abra verá este tablero.'),()=>bm('Copia el enlace de arriba y envíalo.'));
 };
 function loadHash(){const b=dec(location.hash.slice(1));if(b){setBoard(b);bm('Tablero cargado desde el enlace.')}}
