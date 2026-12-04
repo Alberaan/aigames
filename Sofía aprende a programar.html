@@ -36,6 +36,7 @@ button:disabled{opacity:.45;cursor:default}
 .hide{display:none!important}
 .rot{display:inline-block;transform:rotate(180deg)}
 .st small,#acts small{font-size:.5em;margin-left:1px}.st{white-space:nowrap}
+input{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;min-width:0;flex:1}
 </style>
 </head>
 <body>
@@ -51,6 +52,13 @@ button:disabled{opacity:.45;cursor:default}
    <div class="row"><button id="v2" class="on">Vista desde arriba</button><button id="v3">Vista 3D</button></div>
    <div class="lbl">Personaje</div>
    <select id="theme"></select>
+  </div>
+  <div class="card" id="pBoards">
+   <div class="lbl">Mis tableros</div>
+   <div class="row"><select id="bsel"></select><button id="bload">Abrir</button><button id="bdel">Borrar</button></div>
+   <div class="row"><input id="bname" placeholder="Nombre del tablero" maxlength="30"><button id="bsave">💾 Guardar</button></div>
+   <div class="row"><button id="bshare">🔗 Compartir enlace</button><input id="blink" class="hide" readonly></div>
+   <div id="bmsg" class="lbl"></div>
   </div>
   <div class="card" id="pProg">
    <div class="lbl">Elige las acciones</div>
@@ -77,7 +85,7 @@ button:disabled{opacity:.45;cursor:default}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const TH=[{e:'🤖',n:'robot',nut:'🔩',h:215,tx:'rivet',a:['#c9d3e0','#b3c0d1','#2b3445','#232b3a']},{e:'🐭',n:'ratón',nut:'🧀',h:45,tx:'dots',a:['#f3e3b0','#e8d28f','#4a4026','#3d3420']},{e:'🐱',n:'gato',nut:'🐟',h:275,tx:'stripes',a:['#e3d3f0','#d2bde6','#3a2f4d','#30273f']},{e:'🐿️',n:'ardilla',nut:'🌰',nr:1,h:28,tx:'grain',a:['#d8c3a0','#c4a97f','#4a3a28','#3d3022']},{e:'🐰',n:'conejo',nut:'🥕',h:100,tx:'grass',a:['#e2efc4','#d1e4a8','#2f4126','#27361f']},{e:'🐧',n:'pingüino',nut:'🐟',h:195,tx:'ice',a:['#d6eefa','#bfe2f5','#26415a','#1f364b']},{e:'🦄',n:'unicornio',nut:'🍭',h:300,tx:'flower',a:['#a8dc7a','#8fcb62','#2f5a2a','#264b22']}];
+const TH=[{e:'🤖',n:'robot',nut:'🔩',h:215,tx:'rivet',a:['#c9d3e0','#b3c0d1','#2b3445','#232b3a']},{e:'🐭',n:'ratón',nut:'🧀',h:45,tx:'dots',a:['#f3e3b0','#e8d28f','#4a4026','#3d3420']},{e:'🐱',n:'gato',nut:'🐟',h:275,tx:'stripes',a:['#e3d3f0','#d2bde6','#3a2f4d','#30273f']},{e:'🐿️',n:'ardilla',nut:'🌰',nr:1,h:28,tx:'grain',a:['#d8c3a0','#c4a97f','#4a3a28','#3d3022']},{e:'🐰',n:'conejo',nut:'🥕',h:100,tx:'grass',a:['#e2efc4','#d1e4a8','#2f4126','#27361f']},{e:'🐧',n:'pingüino',nut:'🐟',h:195,tx:'ice',a:['#d6eefa','#bfe2f5','#26415a','#1f364b']},{e:'🦄',n:'unicornio',nut:'🍭',h:300,tx:'flower',a:['#a8dc7a','#8fcb62','#2f5a2a','#264b22']},{e:'🦌',n:'cervatillo',nut:'🍄',h:150,tx:'dots',a:['#bcd6c0','#a6c6ac','#2a4a3a','#223d30']}];
 const dk=()=>matchMedia('(prefers-color-scheme:dark)').matches;
 function tc(x,y){const t=TH[th];if(t.rb)return `hsl(${(x*36+y*36)%360},75%,${dk()?28:82}%)`;return t.a[(dk()?2:0)+((x+y)%2?0:1)]}
 const rn=s=>{s=Math.sin(s)*10000;return s-Math.floor(s)};
@@ -86,7 +94,7 @@ function tileCanvas(x,y,n){
  const ky=th+''+dk()+x+','+y+'/'+n;if(tcache[ky])return tcache[ky];
  const ty=TH[th].tx,d=dk(),c=document.createElement('canvas');c.width=c.height=n;const q=c.getContext('2d');
  q.fillStyle=tc(x,y);q.fillRect(0,0,n,n);q.lineCap='round';
- const r=i=>rn(x*91+y*37+i*13+th*7+1),ink=d?'#ffffff26':'#00000026',lite=d?'#ffffff33':'#ffffff99',dot=(a,b,s)=>{q.beginPath();q.arc(a*n,b*n,s*n,0,7);q.fill()};
+ const r=i=>rn(x*91+y*37+i*13+th*7+1),ink=d?'#ffffff0f':'#0000000d',lite=d?'#ffffff1a':'#ffffff55',dot=(a,b,s)=>{q.beginPath();q.arc(a*n,b*n,s*n,0,7);q.fill()};
  q.strokeStyle=ink;q.fillStyle=ink;q.lineWidth=n*.02;
  if(ty==='rivet'){q.strokeRect(n*.07,n*.07,n*.86,n*.86);[[.16,.16],[.84,.16],[.16,.84],[.84,.84]].forEach(p=>dot(p[0],p[1],.035))}
  else if(ty==='dots'){for(let i=0;i<6;i++)dot(r(i),r(i+9),.03+r(i+20)*.05)}
@@ -94,9 +102,9 @@ function tileCanvas(x,y,n){
  else if(ty==='grain'){for(let i=0;i<5;i++){const v=n*(.1+i*.2+r(i)*.06);q.beginPath();q.moveTo(0,v);q.quadraticCurveTo(n/2,v+(r(i+5)-.5)*n*.15,n,v);q.stroke()}}
  else if(ty==='ice'){q.strokeStyle=lite;q.lineWidth=n*.025;for(let i=0;i<3;i++){let a=r(i)*n,b=r(i+4)*n;q.beginPath();q.moveTo(a,b);for(let j=0;j<3;j++){a+=(r(i*3+j+8)-.5)*n*.4;b+=(r(i*3+j+20)-.5)*n*.4;q.lineTo(a,b)}q.stroke()}}
  else{
-  q.strokeStyle=d?'#8fe07a99':'#2c7a2c88';q.lineWidth=n*.03;
+  q.strokeStyle=d?'#8fe07a22':'#2c7a2c22';q.lineWidth=n*.025;
   for(let i=0;i<7;i++){const a=r(i)*n*.8+n*.1,b=n*(.25+r(i+10)*.7);q.beginPath();q.moveTo(a-n*.04,b-n*.1);q.lineTo(a,b);q.lineTo(a,b-n*.13);q.moveTo(a,b);q.lineTo(a+n*.04,b-n*.1);q.stroke()}
-  if(ty==='flower')for(let i=0;i<3;i++){const a=r(i+30)*.8+.1,b=r(i+40)*.8+.1;q.fillStyle=`hsl(${r(i+50)*360},85%,65%)`;dot(a,b,.055);q.fillStyle='#ffe14d';dot(a,b,.02)}
+  if(ty==='flower')for(let i=0;i<3;i++){const a=r(i+30)*.8+.1,b=r(i+40)*.8+.1;q.fillStyle=`hsla(${r(i+50)*360},85%,65%,.5)`;dot(a,b,.035);q.fillStyle='#ffe14d88';dot(a,b,.015)}
  }
  q.strokeStyle=ink;q.lineWidth=1;q.strokeRect(.5,.5,n-1,n-1);
  return tcache[ky]=c;
@@ -325,7 +333,47 @@ function loop(){
  cam.lookAt(0,0,0);ren.render(scn,cam);
 }
 addEventListener('resize',()=>{if(view==='3')size3();draw()});
-look();buildSeq();lock();draw();status(score());
+const BASE='https://claude.ai/artifact/5hSb31HmZWHjCAZuX2uRok';let EX;
+function getBoard(){return{W:S.W,H:S.H,walls:[...S.walls],holes:[...S.holes],nuts:[...S.nuts],start:{...S.start}}}
+function setBoard(b){S.W=b.W;S.H=b.H;S.walls=new Set(b.walls);S.holes=new Set(b.holes);S.nuts=new Set(b.nuts);S.start={...b.start};$('#sw').value=S.W;$('#sh').value=S.H;resetR();draw();status(score())}
+function enc(){
+ let s='p'+(S.W-3)+(S.H-3)+S.start.x+S.start.y+S.start.d;
+ for(let y=0;y<S.H;y++)for(let x=0;x<S.W;x++){const key=k(x,y),t=S.holes.has(key)?1:S.nuts.has(key)?2:0,w=(S.walls.has('v,'+x+','+y)?1:0)+(S.walls.has('h,'+x+','+y)?2:0);s+=(t*4+w).toString(36)}
+ return s}
+function dec(h){
+ if(!/^p[0-7]{2}\d{2}[0-3][0-9a-b]+$/.test(h))return null;
+ const W=+h[1]+3,H=+h[2]+3;if(h.length!==6+W*H)return null;
+ const sx=+h[3],sy=+h[4];if(sx>=W||sy>=H)return null;
+ const b={W,H,walls:[],holes:[],nuts:[],start:{x:sx,y:sy,d:+h[5]}};
+ for(let i=0;i<W*H;i++){const v=parseInt(h[6+i],36),x=i%W,y=(i/W)|0,t=v>>2,w=v&3,key=x+','+y;
+  if(t===1)b.holes.push(key);if(t===2)b.nuts.push(key);
+  if((w&1)&&x<W-1)b.walls.push('v,'+x+','+y);if((w&2)&&y<H-1)b.walls.push('h,'+x+','+y)}
+ return b}
+function boards(){try{return JSON.parse(localStorage.getItem('boards')||'{}')}catch(e){return{}}}
+function putBoards(o){try{localStorage.setItem('boards',JSON.stringify(o));return true}catch(e){return false}}
+const bm=t=>{$('#bmsg').textContent=t};
+function fillSel(v){const o=boards(),el=$('#bsel');el.innerHTML='';el.add(new Option('— Elige un tablero —',''));el.add(new Option('Tablero de ejemplo','ex'));Object.keys(o).forEach(n=>el.add(new Option(n,'u:'+n)));if(v)el.value=v}
+$('#bsave').onclick=()=>{
+ const n=$('#bname').value.trim();if(!n){bm('Escribe un nombre para el tablero.');return}
+ const o=boards();o[n]=getBoard();
+ if(putBoards(o)){fillSel('u:'+n);bm('Guardado: '+n)}else bm('No se ha podido guardar en este navegador.');
+};
+$('#bload').onclick=()=>{
+ const v=$('#bsel').value;if(!v)return;
+ if(v==='ex'){setBoard(EX);bm('Tablero de ejemplo cargado.')}
+ else{const b=boards()[v.slice(2)];if(b){setBoard(b);$('#bname').value=v.slice(2);bm('Abierto: '+v.slice(2))}}
+};
+$('#bdel').onclick=()=>{
+ const v=$('#bsel').value;if(v.slice(0,2)!=='u:'){bm('Elige uno de tus tableros guardados para borrarlo.');return}
+ const o=boards();delete o[v.slice(2)];putBoards(o);fillSel();bm('Borrado: '+v.slice(2));
+};
+$('#bshare').onclick=()=>{
+ const u=BASE+'#'+enc(),i=$('#blink');i.value=u;i.classList.remove('hide');i.select();
+ (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>bm('Enlace copiado. Quien lo abra verá este tablero.'),()=>bm('Copia el enlace de arriba y envíalo.'));
+};
+function loadHash(){const b=dec(location.hash.slice(1));if(b){setBoard(b);bm('Tablero cargado desde el enlace.')}}
+EX=getBoard();
+look();buildSeq();lock();draw();status(score());fillSel();loadHash();addEventListener('hashchange',loadHash);
 </script>
 </body>
 </html>
